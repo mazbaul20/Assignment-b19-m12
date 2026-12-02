@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../cart/cart_screen.dart';
 import 'widget/product_card.dart';
 
 class ProductListScreen extends StatelessWidget {
@@ -61,7 +62,12 @@ class ProductListScreen extends StatelessWidget {
               children: [
                 IconButton(
                   icon: const Icon(Icons.shopping_cart, size: 28),
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const CartScreen()),
+                    );
+                  },
                 ),
                 Positioned(
                   right: 4,
