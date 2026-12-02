@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'presentation/feature/home/home_screen.dart';
+import 'presentation/feature/product_list/product_list_screen.dart';
 
 void main(){
   runApp(const MyApp());
@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: "Product Cart App using Provider",
-      home: HomeScreen(),
+      home: ProductListScreen(),
     );
   }
 }
