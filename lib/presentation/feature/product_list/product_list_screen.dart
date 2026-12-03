@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../data/local_product_data.dart';
+import '../../providers/cart_provider.dart';
 import '../cart/cart_screen.dart';
 import 'widget/product_card.dart';
 
@@ -8,8 +10,8 @@ class ProductListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const products = LocalProductData.products;
-    const categories = LocalProductData.categories;
+    final products = context.watch<CartProvider>().products;
+    final categories = context.watch<CartProvider>().categories;
 
     return Scaffold(
       appBar: AppBar(
