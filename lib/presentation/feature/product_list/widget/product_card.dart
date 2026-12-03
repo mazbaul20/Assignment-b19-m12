@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../../../../data/models/product_model.dart';
+
 class ProductCard extends StatelessWidget {
   const ProductCard({
     super.key,
-    required this.name,
-    required this.price,
-    required this.icon,
-    required this.color,
+    required this.product,
+    required this.onAddToCart,
   });
 
-  final String name;
-  final String price;
-  final IconData icon;
-  final Color color;
+  final ProductModel product;
+  final VoidCallback onAddToCart;
 
   @override
   Widget build(BuildContext context) {
@@ -26,13 +24,13 @@ class ProductCard extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 34,
-              backgroundColor: color.withValues(alpha: 0.15),
-              child: Icon(icon, size: 36, color: color),
+              backgroundColor: product.color.withValues(alpha: 0.15),
+              child: Icon(product.icon, size: 36, color: product.color),
             ),
             Column(
               children: [
                 Text(
-                  name,
+                  product.name,
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 15,
@@ -43,7 +41,7 @@ class ProductCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '৳$price',
+                  '৳${product.price}',
                   style: TextStyle(
                     color: Colors.green.shade700,
                     fontWeight: FontWeight.w600,

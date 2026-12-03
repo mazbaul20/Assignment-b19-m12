@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../data/local_product_data.dart';
 import '../cart/cart_screen.dart';
 import 'widget/product_card.dart';
 
@@ -7,46 +8,8 @@ class ProductListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> products = [
-      {
-        'name': 'Wireless Headphones',
-        'price': '1200',
-        'icon': Icons.headphones,
-        'color': Colors.blue,
-      },
-      {
-        'name': 'Smart Watch',
-        'price': '2500',
-        'icon': Icons.watch,
-        'color': Colors.teal,
-      },
-      {
-        'name': 'Running Shoes',
-        'price': '1800',
-        'icon': Icons.directions_run,
-        'color': Colors.orange,
-      },
-      {
-        'name': 'Leather Backpack',
-        'price': '1500',
-        'icon': Icons.backpack,
-        'color': Colors.brown,
-      },
-      {
-        'name': 'Coffee Maker',
-        'price': '3200',
-        'icon': Icons.coffee_maker,
-        'color': Colors.deepPurple,
-      },
-      {
-        'name': 'Desk Lamp',
-        'price': '850',
-        'icon': Icons.lightbulb,
-        'color': Colors.amber,
-      },
-    ];
-
-    final List<String> categories = ['All', 'Electronics', 'Fashion', 'Home'];
+    const products = LocalProductData.products;
+    const categories = LocalProductData.categories;
 
     return Scaffold(
       appBar: AppBar(
@@ -143,13 +106,8 @@ class ProductListScreen extends StatelessWidget {
               ),
               itemCount: products.length,
               itemBuilder: (context, index) {
-                final item = products[index];
-                return ProductCard(
-                  name: item['name'],
-                  price: item['price'],
-                  icon: item['icon'],
-                  color: item['color'],
-                );
+                final product = products[index];
+                return ProductCard(product: product, onAddToCart: () {});
               },
             ),
           ),
