@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../core/custom_snackbar.dart';
 import '../../providers/cart_provider.dart';
 import '../cart/cart_screen.dart';
 import 'widget/product_card.dart';
@@ -112,11 +113,10 @@ class ProductListScreen extends StatelessWidget {
                   product: product,
                   onAddToCart: () {
                     context.read<CartProvider>().addToCart(product);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('${product.name} added to cart!'),
-                        duration: const Duration(seconds: 1),
-                      ),
+                    showCustomSnackBar(
+                      context,
+                      "${product.name}, added to cart!",
+                      isError: false,
                     );
                   },
                 );
