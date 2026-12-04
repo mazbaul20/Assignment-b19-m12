@@ -7,7 +7,25 @@ import '../../data/models/cart_item_model.dart';
 class CartProvider extends ChangeNotifier {
   final List<ProductModel> _products = LocalProductData.products;
 
-  List<ProductModel> get products => _products;
+  // Bonus work--------------------------------------------
+  String _selectedCategory = LocalProductData.categories[0];
+
+  String get selectedCategory => _selectedCategory;
+
+  void selectCategory(String category) {
+    _selectedCategory = category;
+    notifyListeners();
+  } //end method
+
+  List<ProductModel> get products {
+    if (_selectedCategory == LocalProductData.categories[0]) {
+      return _products;
+    }
+    return _products
+        .where((product) => product.category == _selectedCategory)
+        .toList();
+  } // end method
+  // End Bonus work-----------------------------------------------
 
   //Category
   final List<String> _categories = LocalProductData.categories;

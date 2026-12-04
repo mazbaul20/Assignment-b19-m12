@@ -97,8 +97,14 @@ class ProductListScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(right: 8.0),
                   child: ChoiceChip(
                     label: Text(categories[index]),
-                    selected: index == 0,
-                    onSelected: (_) {},
+                    selected:
+                        context.watch<CartProvider>().selectedCategory ==
+                        categories[index],
+                    onSelected: (_) {
+                      context.read<CartProvider>().selectCategory(
+                        categories[index],
+                      );
+                    },
                   ),
                 );
               },
