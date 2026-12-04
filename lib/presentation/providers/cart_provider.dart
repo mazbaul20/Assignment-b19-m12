@@ -37,4 +37,23 @@ class CartProvider extends ChangeNotifier {
     });
     return count;
   } //end method
+
+  double get subtotal {
+    double total = 0.0;
+    _cartItems.forEach((key, item) {
+      total += item.totalPrice;
+    });
+    return total;
+  } //end method
+
+  double get discount {
+    if (subtotal > 2000) {
+      return subtotal * 0.10;
+    }
+    return 0.0;
+  } //end method
+
+  double get finalTotal {
+    return subtotal - discount;
+  } //end method
 }

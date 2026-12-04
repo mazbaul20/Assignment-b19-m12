@@ -85,10 +85,10 @@ class CartScreen extends StatelessWidget {
                 ),
 
                 SummaryCard(
-                  totalItems: '2',
-                  subtotal: '3700.00',
-                  discount: '370.00',
-                  finalTotal: '3330.00',
+                  totalItems: cartProvider.totalItemsCount.toString(),
+                  subtotal: cartProvider.subtotal.toStringAsFixed(2),
+                  discount: cartProvider.discount.toStringAsFixed(2),
+                  finalTotal: cartProvider.finalTotal.toStringAsFixed(2),
                 ),
                 SizedBox(height: 30),
               ],
