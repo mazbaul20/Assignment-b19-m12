@@ -29,4 +29,12 @@ class CartProvider extends ChangeNotifier {
     }
     notifyListeners();
   } //end method
+
+  int get totalItemsCount {
+    int count = 0;
+    _cartItems.forEach((key, item) {
+      count += item.quantity;
+    });
+    return count;
+  } //end method
 }

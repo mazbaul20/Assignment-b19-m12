@@ -47,8 +47,8 @@ class ProductListScreen extends StatelessWidget {
                       minWidth: 20,
                       minHeight: 20,
                     ),
-                    child: const Text(
-                      '2',
+                    child: Text(
+                      '${context.watch<CartProvider>().totalItemsCount}',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 12,
