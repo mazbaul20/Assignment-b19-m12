@@ -7,6 +7,7 @@ class CartItemTile extends StatelessWidget {
   final String total;
   final IconData icon;
   final Color color;
+  final VoidCallback onIncrement;
 
   const CartItemTile({
     super.key,
@@ -16,6 +17,7 @@ class CartItemTile extends StatelessWidget {
     required this.total,
     required this.icon,
     required this.color,
+    required this.onIncrement,
   });
 
   @override
@@ -66,7 +68,7 @@ class CartItemTile extends StatelessWidget {
                 Icons.add_circle_outline,
                 color: Colors.deepPurple,
               ),
-              onPressed: () {},
+              onPressed: onIncrement,
             ),
             IconButton(
               icon: const Icon(Icons.delete, color: Colors.redAccent),

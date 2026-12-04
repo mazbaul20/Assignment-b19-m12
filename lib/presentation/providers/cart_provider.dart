@@ -56,4 +56,15 @@ class CartProvider extends ChangeNotifier {
   double get finalTotal {
     return subtotal - discount;
   } //end method
+
+  void incrementQuantity(String productId) {
+    if (_cartItems.containsKey(productId)) {
+      final current = _cartItems[productId]!;
+      _cartItems[productId] = CartItemModel(
+        product: current.product,
+        quantity: current.quantity + 1,
+      );
+    }
+    notifyListeners();
+  } //end method
 }
