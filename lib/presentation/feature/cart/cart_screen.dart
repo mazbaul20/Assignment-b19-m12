@@ -79,9 +79,16 @@ class CartScreen extends StatelessWidget {
                         total: item.totalPrice.toStringAsFixed(0),
                         icon: item.product.icon,
                         color: item.product.color,
-                        onIncrement: (){
-                          context.read<CartProvider>().incrementQuantity(item.product.id);
-                        }
+                        onIncrement: () {
+                          context.read<CartProvider>().incrementQuantity(
+                            item.product.id,
+                          );
+                        },
+                        onDecrement: () {
+                          context.read<CartProvider>().decrementQuantity(
+                            item.product.id,
+                          );
+                        },
                       );
                     },
                   ),

@@ -67,4 +67,17 @@ class CartProvider extends ChangeNotifier {
     }
     notifyListeners();
   } //end method
+
+  void decrementQuantity(String productId) {
+    if (!_cartItems.containsKey(productId)) return;
+
+    final current = _cartItems[productId]!;
+    if (current.quantity > 1) {
+      _cartItems[productId] = CartItemModel(
+        product: current.product,
+        quantity: current.quantity - 1,
+      );
+    }
+    notifyListeners();
+  } //end method
 }
