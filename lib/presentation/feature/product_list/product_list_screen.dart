@@ -84,6 +84,9 @@ class ProductListScreen extends StatelessWidget {
                 ),
                 contentPadding: const EdgeInsets.symmetric(vertical: 0),
               ),
+              onChanged: (value){
+                context.read<CartProvider>().updateSearchQuery(value);
+              },
             ),
           ),
           SizedBox(

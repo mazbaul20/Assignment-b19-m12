@@ -18,12 +18,22 @@ class CartProvider extends ChangeNotifier {
   } //end method
 
   List<ProductModel> get products {
-    if (_selectedCategory == LocalProductData.categories[0]) {
-      return _products;
-    }
-    return _products
-        .where((product) => product.category == _selectedCategory)
-        .toList();
+    return _products.where((product) {
+      final matchesCategory =
+          _selectedCategory == LocalProductData.categories[0] ||
+          product.category == _selectedCategory;
+      final matchesSearch = product.name.toLowerCase().contains(
+        _searchQuery.toLowerCase(),
+      );
+      return matchesCategory && matchesSearch;
+    }).toList();
+  } // end method
+
+  String _searchQuery = '';
+
+  void updateSearchQuery(String query) {
+    _searchQuery = query;
+    notifyListeners();
   } // end method
   // End Bonus work-----------------------------------------------
 
