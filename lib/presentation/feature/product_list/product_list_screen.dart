@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../data/local_product_data.dart';
 import '../../providers/cart_provider.dart';
 import '../cart/cart_screen.dart';
 import 'widget/product_card.dart';
@@ -109,7 +108,18 @@ class ProductListScreen extends StatelessWidget {
               itemCount: products.length,
               itemBuilder: (context, index) {
                 final product = products[index];
-                return ProductCard(product: product, onAddToCart: () {});
+                return ProductCard(
+                  product: product,
+                  onAddToCart: () {
+                    context.read<CartProvider>().addToCart(product);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('${product.name} added to cart!'),
+                        duration: const Duration(seconds: 1),
+                      ),
+                    );
+                  },
+                );
               },
             ),
           ),

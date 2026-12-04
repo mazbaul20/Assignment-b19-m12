@@ -53,7 +53,7 @@ class ProductCard extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: () {},
+                onPressed: onAddToCart,
                 icon: const Icon(Icons.add_shopping_cart, size: 18),
                 label: const Text(
                   'Add to Cart',

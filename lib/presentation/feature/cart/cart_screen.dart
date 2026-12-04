@@ -7,7 +7,7 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isCartEmpty = false;
+    bool isCartEmpty = true;
 
     return Scaffold(
       appBar: AppBar(
@@ -92,7 +92,7 @@ class CartScreen extends StatelessWidget {
                   discount: '370.00',
                   finalTotal: '3330.00',
                 ),
-                SizedBox(height: 40,)
+                SizedBox(height: 30),
               ],
             ),
     );
