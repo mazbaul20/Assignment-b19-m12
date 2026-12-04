@@ -80,4 +80,9 @@ class CartProvider extends ChangeNotifier {
     }
     notifyListeners();
   } //end method
+
+  void removeItem(String productId) {
+    _cartItems.remove(productId);
+    notifyListeners();
+  }//end method
 }

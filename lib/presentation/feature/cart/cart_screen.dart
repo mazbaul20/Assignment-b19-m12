@@ -89,6 +89,9 @@ class CartScreen extends StatelessWidget {
                             item.product.id,
                           );
                         },
+                        onRemove: (){
+                          context.read<CartProvider>().removeItem(item.product.id);
+                        }
                       );
                     },
                   ),
