@@ -9,9 +9,9 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isCartEmpty = false;
     final cartProvider = context.watch<CartProvider>();
     final items = cartProvider.cartItems.values.toList();
+    bool isCartEmpty = items.isEmpty ? true : false;
 
     return Scaffold(
       appBar: AppBar(
