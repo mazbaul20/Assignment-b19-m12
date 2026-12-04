@@ -22,7 +22,9 @@ class CartScreen extends StatelessWidget {
         actions: [
           if (!isCartEmpty)
             TextButton.icon(
-              onPressed: () {},
+              onPressed: () {
+                context.read<CartProvider>().clearCart();
+              },
               icon: const Icon(Icons.delete_sweep, color: Colors.red),
               label: const Text(
                 'Clear Cart',

@@ -84,5 +84,10 @@ class CartProvider extends ChangeNotifier {
   void removeItem(String productId) {
     _cartItems.remove(productId);
     notifyListeners();
-  }//end method
+  } //end method
+
+  void clearCart() {
+    _cartItems.clear();
+    notifyListeners();
+  } //end method
 }
