@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../providers/cart_provider.dart';
 import 'widgets/cart_item_tile.dart';
 import 'widgets/summary_card.dart';
 
@@ -7,7 +9,9 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isCartEmpty = true;
+    bool isCartEmpty = false;
+    final cartProvider = context.watch<CartProvider>();
+    final items = cartProvider.cartItems.values.toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -63,26 +67,20 @@ class CartScreen extends StatelessWidget {
           : Column(
               children: [
                 Expanded(
-                  child: ListView(
+                  child: ListView.builder(
                     padding: const EdgeInsets.all(12),
-                    children: const [
-                      CartItemTile(
-                        name: 'Wireless Headphones',
-                        price: '1200',
-                        quantity: '1',
-                        total: '1200',
-                        icon: Icons.headphones,
-                        color: Colors.blue,
-                      ),
-                      CartItemTile(
-                        name: 'Smart Watch',
-                        price: '2500',
-                        quantity: '1',
-                        total: '2500',
-                        icon: Icons.watch,
-                        color: Colors.teal,
-                      ),
-                    ],
+                    itemCount: items.length,
+                    itemBuilder: (context, index) {
+                      final item = items[index];
+                      return CartItemTile(
+                        name: item.product.name,
+                        price: item.product.price.toStringAsFixed(0),
+                        quantity: item.quantity.toString(),
+                        total: item.totalPrice.toStringAsFixed(0),
+                        icon: item.product.icon,
+                        color: item.product.color,
+                      );
+                    },
                   ),
                 ),
 
